@@ -1,80 +1,23 @@
-# Tecnicom QR
+# Tecnicom QR — Android 1.0.0 (base inicial)
 
-**Lector y generador de códigos QR y barras para Android**
+Aplicación Android nativa en Kotlin, sin SDK de anuncios, sin cuentas ni permiso INTERNET.
 
-Aplicación Android nativa, gratuita y sin publicidad, desarrollada en Kotlin. Diseñada para escanear, generar y administrar códigos QR y códigos de barras de manera sencilla, rápida y privada.
+## Funciones implementadas
+- Escaneo QR y barras con cámara usando ZXing Android Embedded.
+- Lectura de códigos desde una imagen de galería (un código por imagen).
+- Generación de QR, Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF, PDF417, Data Matrix y Aztec (sujeto a restricciones de cada formato).
+- Guardar PNG en galería y compartir el texto leído.
+- Historial local de hasta 200 registros y borrado total.
 
-## Características
+## Compilar sin instalar nada en Windows
+1. Crear repositorio `m4570r2/tecnicom-qr-android` en GitHub.
+2. Subir el **contenido** de este ZIP a la raíz del repositorio, conservando `.github/workflows/android.yml`.
+3. Abrir GitHub > Actions > Android APK > Run workflow.
+4. Al terminar, descargar el artefacto `Tecnicom-QR-debug-APK`.
+5. Para crear release, crear y subir un tag `v1.0.0` (o desde GitHub Manager si permite tags). El workflow publica el APK debug como release de prueba.
 
-### Lectura de códigos
-- Escaneo mediante la cámara del dispositivo.
-- Lectura de códigos QR y formatos de barras compatibles.
-- Detección automática del contenido.
-- Copiar y compartir resultados.
-- Apertura de enlaces mediante confirmación del usuario.
-
-### Generación de códigos
-- QR para enlaces web y texto.
-- QR para información de contacto, Wi-Fi y otros contenidos.
-- Generación de códigos de barras EAN-13, EAN-8 y Code 128.
-- Validación de datos según el formato.
-- Guardar y compartir imágenes generadas.
-
-### Historial
-- Registro local de códigos escaneados y generados.
-- Consulta de registros anteriores.
-- Administración y eliminación del historial.
+## Limitaciones y próximos pasos
+Este es el **código fuente inicial**, no un APK ya compilado o probado en dispositivo. Falta verificar el build en GitHub Actions, probar cámara y galería en dispositivos reales, y completar funciones avanzadas como CSV, favoritos, Wi-Fi/contactos guiados, escaneo continuo y firma de APK release. No afirmar paridad funcional con TeaCapps todavía.
 
 ## Privacidad
-
-Tecnicom QR está diseñada para funcionar sin publicidad, sin cuentas y sin servicios externos obligatorios.
-
-La lectura y generación de códigos se realizan localmente. El uso de funciones que abren páginas externas puede requerir conexión a internet.
-
-## Tecnologías
-
-| Componente | Tecnología |
-|---|---|
-| Lenguaje | Kotlin |
-| Plataforma | Android |
-| Interfaz | Jetpack Compose |
-| Cámara | CameraX |
-| Códigos QR y barras | ZXing |
-| Compilación | Gradle |
-| Automatización | GitHub Actions |
-
-## Instalación
-
-1. Acceder a la sección Releases.
-2. Descargar el APK correspondiente.
-3. Abrir el archivo en Android.
-4. Autorizar la instalación desde esa fuente cuando Android lo solicite.
-5. Instalar y ejecutar Tecnicom QR.
-
-## Compilación
-
-El proyecto utiliza GitHub Actions para generar el APK sin necesidad de instalar Android Studio en un computador local.
-
-1. Abrir la pestaña Actions.
-2. Seleccionar el workflow Android APK.
-3. Ejecutar Run workflow.
-4. Esperar el resultado.
-5. Descargar el artefacto APK generado.
-
-## Versiones
-
-**1.0.0 — Versión inicial**
-
-Base del proyecto Android con funciones de lectura y generación. La disponibilidad definitiva de cada función queda sujeta a la compilación y las pruebas de funcionamiento.
-
-## Desarrollo
-
-**Tecnicom**
-
-Repositorio: https://github.com/m4570r2/tecnicom-qr-android
-
-## Aviso
-
-La aplicación es un proyecto independiente y no está afiliada a TeaCapps. Su diseño y código son propios.
-
-La generación de un código de barras técnicamente válido no implica el registro comercial de su identificador ante GS1.
+No incluye permisos de Internet ni SDK de publicidad. El historial queda en preferencias locales de la app. Dependencias: Camera/escáner ZXing Android Embedded y ZXing Core.
