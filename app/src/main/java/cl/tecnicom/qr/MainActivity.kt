@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
  private val foreground: Int get() = if (isDark()) Color.WHITE else Color.rgb(30, 34, 41)
  private fun isDark() = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
  private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
- private fun label(value: String, size: Float = 15f) = TextView(this).apply { text = value; textSize = size; setTextColor(foreground); gravity = Gravity.CENTER }
+ private fun label(value: String, size: Float = 15f) = TextView(this).apply { text = value; textSize = size; setTextColor(this@MainActivity.foreground); gravity = Gravity.CENTER }
  private fun navButton(icon: String, name: String, selected: Boolean, action: () -> Unit): LinearLayout {
   val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding(2, dp(9), 2, dp(8)); setOnClickListener { action() } }
   box.addView(label(icon, 25f)); box.addView(label(name, 12f))
@@ -105,7 +105,7 @@ class MainActivity : ComponentActivity() {
  }
  override fun onResume() { super.onResume(); if (currentTab == 0) scanner?.resume() }
  override fun onPause() { scanner?.pause(); super.onPause() }
- override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+ override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
   super.onRequestPermissionsResult(requestCode, permissions, grantResults)
   if (requestCode == 301) showTab(0)
  }
@@ -135,7 +135,7 @@ class MainActivity : ComponentActivity() {
  private fun layout(title: String) {
   root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(28, 30, 28, 20) }
   val scroll = ScrollView(this); scroll.addView(root); shell.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
-  root.addView(TextView(this).apply { text = title; textSize = 26f; setTextColor(foreground); gravity = Gravity.CENTER; setPadding(0,10,0,28) })
+  root.addView(TextView(this).apply { text = title; textSize = 26f; setTextColor(this@MainActivity.foreground); gravity = Gravity.CENTER; setPadding(0,10,0,28) })
  }
  private fun button(text: String, action: () -> Unit) { root.addView(Button(this).apply { this.text = text; setOnClickListener { action() } }) }
  private fun toast(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
